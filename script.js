@@ -47,7 +47,6 @@ function render(){
 }
 function resize(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio}
 addEventListener('resize',resize);resize();
-
 function draw(progress=0){
  let w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);
  ctx.strokeStyle='rgba(255,255,255,.07)';
@@ -95,3 +94,9 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 makeBots();render();requestAnimationFrame(loop);
+
+// PWA
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let dp;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('install').style.display='block'});
+$('install').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;$('install').style.display='none'}};
