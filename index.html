@@ -1,28 +1,38 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Shaya Aviator</title><link rel="stylesheet" href="style.css">
+<title>Shaya Aviator | Free Plane Crash Game</title>
+<meta name="description" content="Play Shaya Aviator free with coins. Bet, watch multiplier rise, cash out before plane flies away.">
+<meta name="theme-color" content="#0b0e17">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aviator">
 </head><body>
-<header><a href="https://shayaearnnetworkza.github.io/shaya-earn-network/">SHAYA <span>EARN</span></a>
-<div>🪙 <b id="coins">1000</b></div></header>
-
+<header><a href="https://shayaearnnetworkza.github.io/shaya-earn-network/">SHAYA <span>EARN</span></a><b>✈️ AVIATOR</b><div id="bal">🪙 1000</div></header>
 <div id="history"></div>
-
 <main>
 <section id="stage">
 <canvas id="c"></canvas>
-<div id="center"><div id="mult">1.00x</div><div id="msg">Waiting...</div>
-<div id="barWrap"><div id="bar"></div></div></div>
+<div id="center"><div id="mult">1.00x</div><div id="msg">Waiting for next flight...</div><div id="count"></div></div>
 </section>
-
-<section id="panels"></section>
-
-<section id="live"><h3>🔴 Live Bets</h3><div id="players"></div></section>
+<section class="panels">
+<div class="panel" id="p0"></div>
+<div class="panel" id="p1"></div>
+</section>
+<section class="card">
+<h3>🔴 Live Players</h3><div id="players"></div>
+</section>
 <div class="links">
 <a href="https://shayaearnnetworkza.github.io/shaya-jetpack/">🚀 Jetpack</a>
 <a href="https://shayaearnnetworkza.github.io/shaya-chess-3d/">♟️ Chess</a>
 <a href="https://shayaearnnetworkza.github.io/shaya-earn-network/">🎮 All Games</a>
 </div>
+<p class="note">Free coins game for fun. No real money, no withdrawals.</p>
 </main>
+<button id="install" style="display:none;position:fixed;right:14px;bottom:14px;z-index:99;background:#f5c518;color:#111;border:0;border-radius:99px;padding:13px 18px;font-weight:900">⬇ Install App</button>
 <script src="script.js"></script>
 </body></html>
