@@ -1,38 +1,170 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Shaya Aviator | Free Plane Crash Game</title>
-<meta name="description" content="Play Shaya Aviator free with coins. Bet, watch multiplier rise, cash out before plane flies away.">
-<meta name="theme-color" content="#0b0e17">
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Aviator">
-</head><body>
-<header><a href="https://shayaearnnetworkza.github.io/shaya-earn-network/">SHAYA <span>EARN</span></a><b>✈️ AVIATOR</b><div id="bal">🪙 1000</div></header>
+<title>Shaya Aviator | Free Coins Game</title>
+<meta name="theme-color" content="#141414">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;font-family:Arial,system-ui,sans-serif;max-width:560px;margin:auto}
+header{height:58px;background:#1b1b1b;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.logo{color:#e91e3c;font-size:30px;font-weight:900;font-style:italic}
+#bal{color:#35d435;font-weight:900;font-size:19px}#bal span{color:#aaa;font-size:14px}
+#history{display:flex;gap:14px;overflow-x:auto;padding:11px 14px;background:#141414;font-weight:700;font-size:15px;white-space:nowrap}
+#history .lo{color:#3aa0ff}#history .mid{color:#9b4dff}#history .hi{color:#e91e9c}
+.fun{background:linear-gradient(#d99a00,#b97d00);text-align:center;font-weight:900;padding:9px;border-radius:18px 18px 0 0;margin:0 8px}
+#stage{position:relative;height:330px;margin:0 8px;background:radial-gradient(circle at 55% 45%,#4b1160,#090909 65%);border-radius:0 0 18px 18px;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+#mult{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;text-shadow:0 4px 18px #000;pointer-events:none}
+#msg{position:absolute;top:18px;width:100%;text-align:center;color:#ddd;font-weight:700}
+#live{position:absolute;right:12px;bottom:12px;background:rgba(30,30,30,.9);padding:8px 14px;border-radius:99px;font-weight:800}
+.panel{background:#1c1c1e;border-radius:20px;padding:14px;margin:10px 8px}
+.tabs{display:flex;background:#111;border-radius:99px;max-width:340px;margin:0 auto 14px;padding:4px}
+.tabs button{flex:1;background:transparent;color:#aaa;border:0;padding:10px;border-radius:99px;font-size:16px}
+.tabs button.on{background:#333;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px}
+.amount{display:flex;align-items:center;justify-content:space-between;background:#111;border-radius:99px;padding:5px}
+.amount button{width:42px;height:42px;border-radius:50%;border:0;background:#333;color:#fff;font-size:24px}
+.amount b{font-size:22px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.quick button{background:#111;color:#bbb;border:0;border-radius:99px;padding:11px;font-size:16px}
+.bet{background:#28b900;color:#fff;border:0;border-radius:18px;font-size:28px;line-height:1.25;cursor:pointer}
+.bet small{font-size:24px}.bet.cash{background:#e99a00}.bet.wait{background:#c62828}
+.autoRow{display:none;gap:10px;align-items:center;margin-top:12px;color:#bbb}
+.autoRow input{width:90px;background:#111;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;text-align:center;font-weight:800}
+.card{background:#1c1c1e;border-radius:20px;padding:16px;margin:10px 8px 24px}
+.player{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2c2c2c}
+.rank{width:34px;height:34px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:900}
+.r1{background:#f5c518;color:#111}.r2{background:#c0c0c0;color:#111}.r3{background:#cd7f32;color:#111}
+.player b{flex:1}.player span{color:#35d435;font-weight:900}.you{color:#f5c518}
+#install{display:none;position:fixed;right:14px;bottom:14px;background:#f5c518;border:0;border-radius:99px;padding:13px 18px;font-weight:900;z-index:9}
+</style></head><body>
+<header><div class="logo">Shaya Aviator</div><div id="bal">30,000 <span>COINS</span></div></header>
 <div id="history"></div>
-<main>
-<section id="stage">
-<canvas id="c"></canvas>
-<div id="center"><div id="mult">1.00x</div><div id="msg">Waiting for next flight...</div><div id="count"></div></div>
-</section>
-<section class="panels">
-<div class="panel" id="p0"></div>
-<div class="panel" id="p1"></div>
-</section>
+<div class="fun">FUN MODE • FREE COINS</div>
+<section id="stage"><canvas id="c"></canvas><div id="msg">Next flight soon</div><div id="mult">1.00x</div><div id="live">🦁 🐯 🦊 <span id="liveN">83</span></div></section>
+<div id="panels"></div>
+
 <section class="card">
-<h3>🔴 Live Players</h3><div id="players"></div>
+<h3>🏆 Top Coins</h3>
+<div id="board"></div>
 </section>
-<div class="links">
-<a href="https://shayaearnnetworkza.github.io/shaya-jetpack/">🚀 Jetpack</a>
-<a href="https://shayaearnnetworkza.github.io/shaya-chess-3d/">♟️ Chess</a>
-<a href="https://shayaearnnetworkza.github.io/shaya-earn-network/">🎮 All Games</a>
+<button id="install">⬇ Install App</button>
+
+<script>
+const $=id=>document.getElementById(id),ctx=$('c').getContext('2d');
+let coins=+localStorage.shayaAviatorCoins||30000;
+let hist=JSON.parse(localStorage.shayaAviatorHist||'[1,7.19,1.59,1.18,2.43,10.46,2.8]');
+let state='wait',mult=1,crash=1,t0=0,nextAt=Date.now()+5000;
+let panels=[0,1].map(()=>({bet:10,placed:false,cashed:false,win:0,autoOn:false,auto:2}));
+let players=[
+{name:'Sipho 🦁',coins:85200},{name:'Thandi 🐯',coins:76400},
+{name:'Lerato 🦊',coins:62100},{name:'Bongani 🐺',coins:49800},
+{name:'Aisha 🦄',coins:41200},{name:'Kabelo 🐸',coins:35600},
+{name:'Nomsa 🐼',coins:28900},{name:'Musa 🦅',coins:21400}
+];
+
+$('panels').innerHTML=panels.map((p,i)=>`
+<section class="panel">
+<div class="tabs"><button class="on" id="tabB${i}" onclick="tab(${i},0)">Bet</button>
+<button id="tabA${i}" onclick="tab(${i},1)">Auto</button></div>
+<div class="grid"><div>
+<div class="amount"><button onclick="chg(${i},-10)">−</button><b id="amt${i}">10</b><button onclick="chg(${i},10)">+</button></div>
+<div class="quick">${[10,20,50,100].map(v=>`<button onclick="setBet(${i},${v})">${v}</button>`).join('')}</div>
 </div>
-<p class="note">Free coins game for fun. No real money, no withdrawals.</p>
-</main>
-<button id="install" style="display:none;position:fixed;right:14px;bottom:14px;z-index:99;background:#f5c518;color:#111;border:0;border-radius:99px;padding:13px 18px;font-weight:900">⬇ Install App</button>
-<script src="script.js"></script>
-</body></html>
+<button class="bet" id="btn${i}" onclick="press(${i})">Bet<br><small>10 COINS</small></button></div>
+<div class="autoRow" id="autoRow${i}"><label><input type="checkbox" id="autoOn${i}"> Auto Cash Out</label>
+<input id="auto${i}" type="number" step="0.1" value="2.00"> x</div>
+</section>`).join('');
+
+window.tab=(i,a)=>{
+ $('tabB'+i).className=a?'':'on';$('tabA'+i).className=a?'on':'';
+ $('autoRow'+i).style.display=a?'flex':'none';
+};
+window.setBet=(i,v)=>{panels[i].bet=Math.max(10,v);render()};
+window.chg=(i,d)=>setBet(i,panels[i].bet+d);
+window.press=i=>{
+ let p=panels[i];
+ if(state=='fly'&&p.placed&&!p.cashed)return cash(i);
+ if(p.placed){coins+=p.bet;p.placed=false;render();return}
+ if(coins<p.bet)return alert('Not enough coins');
+ p.autoOn=$('autoOn'+i).checked;p.auto=Math.max(1.01,+$('auto'+i).value||2);
+ coins-=p.bet;p.placed=true;p.cashed=false;p.win=0;render();
+};
+function cash(i){
+ let p=panels[i];p.cashed=true;p.win=Math.floor(p.bet*mult);coins+=p.win;render();
+}
+function board(){
+ let all=[...players,{name:'⭐ You',coins,you:true}].sort((a,b)=>b.coins-a.coins);
+ $('board').innerHTML=all.map((p,i)=>`
+ <div class="player"><div class="rank r${i+1}">${i+1}</div>
+ <b class="${p.you?'you':''}">${p.name}</b><span>${p.coins.toLocaleString()} COINS</span></div>`).join('');
+}
+function render(){
+ localStorage.shayaAviatorCoins=coins;
+ $('bal').innerHTML=coins.toLocaleString()+' <span>COINS</span>';
+ $('history').innerHTML=hist.slice(-12).reverse().map(v=>
+ `<span class="${v>=10?'hi':v>=2?'mid':'lo'}">${v.toFixed(2)}x</span>`).join('');
+ panels.forEach((p,i)=>{
+  $('amt'+i).textContent=p.bet;let b=$('btn'+i);
+  if(state=='fly'&&p.placed&&!p.cashed){b.className='bet cash';b.innerHTML='Cash Out<br><small>'+Math.floor(p.bet*mult).toLocaleString()+' COINS</small>'}
+  else if(p.cashed){b.className='bet';b.innerHTML='✅ Won<br><small>'+p.win.toLocaleString()+' COINS</small>'}
+  else if(p.placed){b.className='bet wait';b.innerHTML='Cancel<br><small>'+p.bet+' COINS</small>'}
+  else{b.className='bet';b.innerHTML='Bet<br><small>'+p.bet+' COINS</small>'}
+ });
+ board();
+}
+function resize(){let c=$('c');c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio}
+addEventListener('resize',resize);resize();
+
+function draw(pr=0){
+ let c=$('c'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='rgba(255,255,255,.06)';
+ for(let i=-h;i<w;i+=55){ctx.beginPath();ctx.moveTo(w*.08,h);ctx.lineTo(i,0);ctx.stroke()}
+ let x=35+pr*(w-130),y=h-35-Math.pow(pr,1.7)*(h-120);
+ ctx.beginPath();ctx.moveTo(25,h-25);ctx.quadraticCurveTo(x*.55,h-25,x,y);
+ ctx.lineTo(x,h-25);ctx.closePath();ctx.fillStyle='rgba(190,0,35,.75)';ctx.fill();
+ ctx.beginPath();ctx.moveTo(25,h-25);ctx.quadraticCurveTo(x*.55,h-25,x,y);
+ ctx.strokeStyle='#ff1744';ctx.lineWidth=5;ctx.stroke();
+ ctx.save();ctx.translate(x,y);ctx.rotate(-.18);
+ ctx.font=(64*devicePixelRatio)+'px Arial';ctx.fillText('🛩️',-25,20);ctx.restore();
+}
+function start(){
+ state='fly';mult=1;t0=performance.now();
+ crash=Math.random()<.03?1:Math.max(1.01,Math.min(100,.97/(1-Math.random())));
+ $('msg').textContent='';$('mult').style.color='#fff';
+ $('liveN').textContent=70+Math.random()*180|0;
+}
+function finish(){
+ state='wait';hist.push(crash);
+ localStorage.shayaAviatorHist=JSON.stringify(hist.slice(-30));
+ $('mult').textContent=crash.toFixed(2)+'x';$('mult').style.color='#ff1744';
+ $('msg').textContent='✈️ FLEW AWAY';
+ players.forEach(p=>p.coins=Math.max(1000,p.coins+((Math.random()*4000-1500)|0)));
+ panels.forEach(p=>{p.placed=false;p.cashed=false});
+ if(coins<10)coins=30000;
+ nextAt=Date.now()+6000;render();
+}
+function loop(now){
+ if(state=='wait'){
+  let left=Math.max(0,nextAt-Date.now());
+  $('msg').textContent='Next flight in '+(left/1000).toFixed(1);
+  draw(0);if(left<=0)start();
+ }else{
+  let s=(now-t0)/1000;mult=Math.exp(s*.22);
+  if(mult>=crash){mult=crash;draw(1);finish()}
+  else{
+   $('mult').textContent=mult.toFixed(2)+'x';
+   draw(Math.min(1,s/9));
+   panels.forEach((p,i)=>{if(p.placed&&!p.cashed&&p.autoOn&&mult>=p.auto)cash(i)});
+   render();
+  }
+ }
+ requestAnimationFrame(loop);
+}
+render();requestAnimationFrame(loop);
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('install').style.display='block'});
+$('install').onclick=()=>dp&&dp.prompt();
+</script></body></html>
